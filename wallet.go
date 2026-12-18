@@ -379,7 +379,7 @@ func (w *wallet) Accounts(ctx context.Context) <-chan e2wtypes.Account {
 }
 
 // Export exports the entire wallet, protected by an additional passphrase.
-func (w *wallet) Export(ctx context.Context, passphrase []byte) ([]byte, error) {
+func (w *wallet) Export(_ context.Context, passphrase []byte) ([]byte, error) {
 	w.mutex.Lock()
 	defer w.mutex.Unlock()
 
